@@ -3,7 +3,7 @@ Task:
 Work on the baseline format for all three pages.
 Decision:
 Start with a <nav> element containing links to each page. Following with a <header> containing a <h1> labelling the page. Page specific content put in a <main>, end with a <footer> containing a copyright claim.
-In the <head>, title each page as 'Fire Bolt Games - [home/about/contact]'
+In the <head>, title each page as 'Fire Bolt Games [/- about/- contact]'
 
 Entry 2
 Task:
