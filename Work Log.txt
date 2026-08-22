@@ -1,0 +1,30 @@
+Entry 1
+Task:
+Work on the baseline format for all three pages.
+Decision:
+Start with a <nav> element containing links to each page. Following with a <header> containing a <h1> labelling the page. Page specific content put in a <main>, end with a <footer> containing a copyright claim.
+In the <head>, title each page as 'Fire Bolt Games - [home/about/contact]'
+
+Entry 2
+Task:
+Decide on Home page content.
+Decision:
+Some <p> paragraphs and <ul> lists to cook up a rudimentary game shop home page, divided into <article>s.  (Added: Used a PNG I had lying around for the logo, which I then used as the home link). 
+
+Entry 3
+Task:
+Decide on About page content.
+Decision:
+<article> and <aside> for the starting thesis, essentially. Then a <article> with <sections> to introduce the team.
+
+Entry 4:
+Task:
+Decide on Contact page content
+Decision:
+One <article> for a contact form (will be addressed further in next entry), followed by an <article> with an <address>.
+
+Entry 5:
+Task:
+Contact form.
+Decision:
+Standard format of Name, Email and Message. <lable>d as such, using <input>s for Name and Email and <TextArea> for the larger message. As well as placeholder text for some added personality. <br>s follow the <label>s to format the form more cleanly.
