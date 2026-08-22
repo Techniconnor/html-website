@@ -1,0 +1,208 @@
+Code Comparison
+
+Navigation
+
+Manual:
+<nav>
+    <a href="index.html"><img src="FireBolt.png" alt="Fire Bolt Games Logo"></a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+AI:
+<nav aria-label="Primary">
+    <ul>
+        <li><a href="index.html" aria-current="page" aria-label="Fire Bolt Games Home"><img src="FireBolt.png" alt="Fire Bolt Games logo" /></a></li>
+        <li><a href="about.html" aria-label="About">About</a></li>
+        <li><a href="contact.html" aria-label="Contact">Contact</a></li>
+    </ul>
+</nav>
+
+AI put the navigation in a list, and added aria elements. All considered, I like the aria, but I really wouldn't put the nav in a list. AI also adds the end / to the img.
+Preferred version: Manual, but I'd take a little from the AI.
+
+---
+Contact form.
+
+Manual:
+<article>
+    <p>If you have any questions or would like to get in touch with us, please feel free to reach out!</p>
+    <form action="mailto:info@fireboltgames.com" method="post" enctype="text/plain">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" placeholder="Introduce yourself." required><br><br>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" placeholder="Your Email Address." required><br><br>
+        <label for="subject">Subject:</label><br>
+        <input type="text" id="subject" name="subject" placeholder="The Subject." required><br><br>
+        <label for="message">Message:</label><br>
+        <textarea id="message" name="message" placeholder="Let us know how we can help you!" required></textarea><br><br>
+        <input type="submit" value="Send Message">
+    </form>
+</article>
+
+AI:
+<section>
+  <h2>Send us a message</h2>
+  <!-- Using mailto for a pure-HTML example -->
+  <form action="mailto:info@fireboltgames.com" method="post" enctype="text/plain">
+    <fieldset>
+      <legend>Contact Fire Bolt Games</legend>
+      <p>
+        <label for="name">Your name:</label><br>
+        <input type="text" id="name" name="name" required aria-required="true">
+      </p>
+      <p>
+        <label for="email">Your email:</label><br>
+        <input type="email" id="email" name="email" required aria-required="true">
+      </p>
+      <p>
+        <label for="subject">Subject:</label><br>
+        <input type="text" id="subject" name="subject" required aria-required="true">
+      </p>
+      <p>
+        <label for="message">Message:</label><br>
+        <textarea id="message" name="message" rows="6" cols="40" required aria-required="true"></textarea>
+      </p>
+      <p>
+        <button type="submit">Send</button>
+        <button type="reset">Reset</button>
+      </p>
+    </fieldset>
+  </form>
+</section>
+
+AI adds <fieldset>, which adds a nice outline I like. It put it in a section, which... eh, article feels more reasonable. Containing each input and label into a <p> feels messy. It also adds arias, which I admittedly did not know was a thing.
+Preferred Version: Again, I'd keep my manual version primarily, but I'd take the fieldset for some added visual quality. And also the arias.
+
+---
+The Team
+Manual:
+<article>
+    <h2>So who are we?</h2>
+    <p>Well, let us introduce ourselves.</p>
+    <section>
+        <h3>Michael Kendo</h3>
+        <p>The founder and owner! Michael has been a passionate gamer since the days of the NES, even importing straight from Japan.</p>
+        <p>Michael was also a fervent contributor to gaming magazines in his youth, and you'll never find a more knowledgable person in the field of the good old retro classics.</p>
+    </section>
+    <section>
+        <h3>Sarah Gah</h3>
+        <p>One of Michael's close friends, Sarah is more into the modern gaming scene. Whether it's the latest AAA title or a delightfully obscure indie gem, Sarah's always got her finger on the pulse.</p>
+        <p>If you want to know the best upcoming releases, Sarah is the woman to talk to.</p>
+    </section>
+    <section>
+        <h3>Sonia Neah</h3>
+        <p>When it comes to gaming peripherals or hardware, Sonia is the one to find. She's been a PC enthusiast for years, and knows what to add to the console to give it that glorious extra kick.</p>
+        <p>Sonia is also quite the builder, more than happy to help you build the ultimate gaming rig and years of tips and tricks to fully optimise your library.</p>
+    </section>
+    <section>
+        <h3>Andro Sworf</h3>
+        <p>Sometimes, the best games are the ones that you put together with your friends. Andro is a wizard of taking games and teaching people how to mod or ways to play that turn otherwise straight-forward experiences into everyone can take part in.</p>
+        <p>Whether it's a huge sandbox world to explore, or epic quests to undertake, Andro can help you put your party together to take on any challenge with your friends right by your side.</p>
+    </section>
+</article>
+
+AI:
+<section id="team" aria-labelledby="team-heading">
+  <h2 id="team-heading">Meet the Team</h2>
+
+  <article>
+    <h3>Michael Kendo</h3>
+    <p>Owner and retro game historian. Michael curates our collection of classic titles and preservation-minded releases.</p>
+  </article>
+
+  <article>
+    <h3>Sarah Gah</h3>
+    <p>Modern gaming specialist focused on upcoming releases, preorders and first-party titles for current consoles.</p>
+  </article>
+
+  <article>
+    <h3>Sonia Neah</h3>
+    <p>Peripheral hardware and PC building expert — advises on headsets, controllers, charging solutions and custom PC parts.</p>
+  </article>
+
+  <article>
+    <h3>Andro Sworf</h3>
+    <p>Multiplayer experiences and game modding specialist. Andro runs local events and offers guidance on cooperative and competitive play.</p>
+  </article>
+</section>
+
+AI is a lot more clinical in the language, and sparse. It also put each member in an article nested in a section whereas I did it the other way round.
+
+Preferred version: This one is firmly the manual. AI does ad an aria aspect, but the lack of information and personality is palpable.
+
+---
+Home page
+
+Manual:
+<header>
+    <h1>Fire Bolt Games</h1>
+</header>
+<main>
+    <p>The hottest local spot for all the best and upcoming games!</p>
+    <article>
+        <p>We have all the latest games for the most up-to-date platforms! Including:</p>
+        <ul>
+            <li>PlayStation 5</li>
+            <li>Xbox Series X</li>
+            <li>Nintendo Switch 2</li>
+        </ul>
+    </article>
+    <article>
+        <p>And we also have great deals on the must-have accessories!</p>
+        <ul>
+            <li>Wireless Headphones</li>
+            <li>Controllers</li>
+            <li>Charging Stations</li>
+        </ul>
+    </article>
+    <p>And more!</p>
+</main>
+
+AI:
+<header>
+  <h1>Fire Bolt Games</h1>
+</header>
+<main id="main">
+  <p>Welcome to Fire Bolt Games — your local destination for the latest console titles and the best gaming hardware. Whether you're after new releases or classic favourites, find something to energise your next session.</p>
+  <section>
+    <h2>Platforms</h2>
+    <ul>
+      <li>PlayStation 5</li>
+      <li>Xbox Series X</li>
+      <li>Nintendo Switch 2</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Peripheral Hardware</h2>
+    <ul>
+      <li>Wireless Headphones</li>
+      <li>Controllers</li>
+      <li>Charging Stations</li>
+    </ul>
+  </section>
+</main>
+
+Another case with the AI being much more sparse with the content.
+Preferred version: Manual. AI just fails to add any meaningful personality.
+
+---
+Footer
+Manual:
+<footer>
+    <p>&copy; 1991–2026 Fire Bolt Games</p>
+</footer>
+
+AI:
+<footer>
+  <p>&copy; 1991–<time datetime="2026">2026</time> Fire Bolt Games</p>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+</footer>
+
+AI gives a bit more detail, putting in a time element for the year, but arguably inconsistently. It did add links to pages other than the active one, which was a nice touch.
+Preferred version: This time around, it's the AI. It's just more than I did manually, and I wouldn't call what it added a complete waste. Still, would probably convert it to a nav.
