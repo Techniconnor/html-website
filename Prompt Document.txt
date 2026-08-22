@@ -1,0 +1,24 @@
+I want to make an extremely basic website (HTML only, no CSS or JavaScript) for a local games retailer by the name of "Fire Bolt Games"
+
+There are three pages:
+1. index.html. The home page. A brief overview on what the shop sells (games for consoles such as the PlayStation 5, X Box Series X and Nintendo Switch 2, and peripheral hardware such as Wireless Headphones, Controllers and Charging Stations)
+2. about.html. A more personal driven statement of the store's purpose ("founded in 1991 and dedicated to sharing the joys of this ever-growing emerging artform."), as well as introductions to the core staff members and their specialises (Michael Kendo: Owner and retro game historian. Sarah Gah: Modern gaming and upcoming releases. Sonia Neah: peripheral hardware and PC building. Andro Sworf: Multiplayer experiences and game modding)
+3. contact.html. A contact us page with a simple email form and the address of the store.
+
+All pages require the following content and format.
+1. A <nav> containing links to all three pages, with the index.html link comprising of an image of the logo for Fire Bolt Games (FireBolt.png).
+2. A <header> that contains a <h1> title. "Fire Bolt Games" for index.html, "About" for about.html, and "Contact Us" for contact.html
+3. All content under the <header> contained in a <main>.
+4. All content formatted in appropriate semantic HTML elements.
+
+index.html requires the following in its content:
+1. A brief introductory paragraph.
+2. At least 2 lists listing A: the platforms of games sold, and B: the peripheral hardware.
+
+about.html requires the following in its content:
+1. A more in-depth paragraph explaining the story behind Fire Bolt Games.
+2. A collection of <article>s for each of the main core staff members.
+
+contact.html requires the following in its content:
+1. A standard email form to mail to "info@fireboltgames.com"
+2. A section listing the address of the store (Fire Bolt Games. 123 Gaming Street. St Helier.)

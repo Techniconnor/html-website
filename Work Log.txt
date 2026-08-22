@@ -1,30 +1,73 @@
 Entry 1
 Task:
-Work on the baseline format for all three pages.
+Prompt preparation.
 Decision:
-Start with a <nav> element containing links to each page. Following with a <header> containing a <h1> labelling the page. Page specific content put in a <main>, end with a <footer> containing a copyright claim.
-In the <head>, title each page as 'Fire Bolt Games [/- about/- contact]'
+Rather than attempt to patch things up as I went, I decided to formulate a prompt document from which I would preplan the prompts and conditions that I would feed the AI system to form the primary outline.
+That document became the first prompt I offered to the system.
+(See Prompt Document for the full prompt)
+Result: 
+A broad recreation of the size I made without AI, but more clinical in wording primarily. It put the <nav> in a <ul>, Lacked the copyright footer and the titles for each page were [home/about/contact]. It did put the contact form in a <fieldset>, which gave it a nice outline.
 
 Entry 2
 Task:
-Decide on Home page content.
-Decision:
-Some <p> paragraphs and <ul> lists to cook up a rudimentary game shop home page, divided into <article>s.  (Added: Used a PNG I had lying around for the logo, which I then used as the home link). 
+As AI to improve the structure of the site and pages.
+Prompt: "Without adding any CSS or JavaScript, improve the structure of the pages to conform more with professional standards."
+Result: 
+Added an <a> with href="main, applying said role to the <main> content of each page, so there's now a 'Skip to main content' link at the top of the page. Added a <footer> with links to the other pages at the bottom. The home <img> was replaced in the about.html and contact.html files. 'aria' applied to certain elements.
 
-Entry 3
+Entry 3:
 Task:
-Decide on About page content.
+Clean-up.
 Decision:
-<article> and <aside> for the starting thesis, essentially. Then a <article> with <sections> to introduce the team.
+Standardized the format for each page by hand. Specifically, making the top <nav> and the <footers> taking the same format. Also changed the titles to 'Fire Bolt Games [- About/- Contact].
 
 Entry 4:
 Task:
-Decide on Contact page content
+Ask the AI to find problems in the current code.
+Prompt:
+"What problems exist in the code as is? And how do we fix them?"
+Result:
+A rather long document addressing certain aspects. To list:
+A: Contact form uses mailTo, which renders it unreliable. Suggested that I use a server side handler or form service.
+B: 'Skip to main content' link lacks styling, causing it to appear even when the page is not long enough to justify it. Suggested that I use CSS to hide it unless focused (not ideal. You'd need to know where it is to focus on it to begin with) or keep it small and otherwise unintrusive.
+C: Logo link in the <nav> lacks an explicit accessible name. Suggested that I give it aria-current="page"', but that seems to only be useful for when it is the actual current page.
+D: Both id='Main' and role='Main' is redundant. Suggested that I remove the role.
+E: class in the 'Skip to main content', which does nothing as CSS is not a part of this. Suggested that I either remove the class or add CSS.
+F: Not fallback if the <nav> image fails to load. Suggested that I give it 'aria-label="Fire Bolt Games Home"' (Which is what I feel should have been suggested for C.)
 Decision:
-One <article> for a contact form (will be addressed further in next entry), followed by an <article> with an <address>.
+Apply the suggestions for D and F, as these are plausible with pure HTML.
 
 Entry 5:
 Task:
-Contact form.
-Decision:
-Standard format of Name, Email and Message. <lable>d as such, using <input>s for Name and Email and <TextArea> for the larger message. As well as placeholder text for some added personality. <br>s follow the <label>s to format the form more cleanly.
+Ask the AI to explain all the HTML tags and attribute.
+Prompt:
+"Explain each HTML tag and attribute used in this project, and the reasoning for using them."
+Result:
+Broadly paraphrasing - 
+<!DOCTYPE html> = Informs browser to use standard mode HTML5 for consistent rendering.
+<html lang="en"> = Applies English as the primary language.
+<head> = Document Metadata container.
+<meta> = Metadata tag. 'charset="utf-8"' = Document character encoding UTF-8. 'name="viewport" content="width=device-width,initial-scale=1"' = Applies scaling on mobile devices. 'name="description" content="..."' = Applies description to Metadata.
+<title> = Adds title of page. Visible in Browser tab.
+<link> = link. 'rel="home" href="index.html"' = Metadata directing to homepage.
+<body> = Document content container.
+<a> = Clickable link, send to href. 'href="#main"' = Scroll to 'id/role = "main"'
+<nav> = Semantic container for navigation links. 'aria-label="Primary"' = Accessible name for screen readers.
+<ul> / <li> = Unordered list container / List item, respectively.
+<img> = image. 'src="[...]"' = Image source. 'alt="Fire Bolt Games logo"' = Accessible name if image fails to render.
+<header> = Semantic container for header content. <h[]> = Heading text, hierarchy from 1 (biggest) downwards.
+<main> = Semantic container for main content. 'id = "main"' = landmark for href, see link.
+<section> = Semantic container for grouped content.
+<article> = Semantic container for standalone content.
+<p> = Paragraph.
+<form> = Form container. 'action="mailto:info@fireboltgames.com"' = Action of the form, in this case, mail to that address. 'method="post"' = Form method, submits data with POST semantics. 'enctype="text/plain"' = Send body as plaintext to mail client.
+<fieldset> = Groups form controls.
+<legend> = Provides a title for accessibility.
+<label> = Label. 'for="[]"' = The attribute being labelled.
+<input> = Input field. 'type="[]"' = Type of input. Specifically, 'text' and 'email'. 'id="[]"' = id of input, 'name="[]"' = name of input. Both used to key input. 'required' = Form input is required. 'required aria-required="true"' = Explicit ARIA flag for assistive tech.
+<textarea> = Large text input. 'rows="6" cols="40"' = Space of the textarea.
+<button> = Action button for form. 'type="[]"' = button type. Specifically submit and reset, to submit the form and reset it respectively.
+<address> = Semantic container for contact information.
+<br> = Line breaks.
+<footer> = Semantic container for footer content.
+<time> = Time element. 'datetime="2026"' = Machine readable date for 2026.

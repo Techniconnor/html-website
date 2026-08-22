@@ -1,43 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8" name="viewport" content="width=device-width,initial-scale=1">
   <title>Fire Bolt Games - Contact</title>
+  <link rel="home" href="index.html">
 </head>
 <body>
-    <nav>
-        <a href="index.html"><img src="FireBolt.png" alt="Fire Bolt Games Logo"></a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-    <header>
-        <h1> Contact Us</h1>
-    </header>
-    <main>
-        <article>
-            <p>If you have any questions or would like to get in touch with us, please feel free to reach out!</p>
-            <form action="mailto:info@fireboltgames.com" method="post" enctype="text/plain">
-                <label for="name">Name:</label><br>
-                <input type="text" id="name" name="name" placeholder="Introduce yourself." required><br><br>
-                <label for="email">Email:</label><br>
-                <input type="email" id="email" name="email" placeholder="Your Email Address." required><br><br>
-                <label for="subject">Subject:</label><br>
-                <input type="text" id="subject" name="subject" placeholder="The Subject." required><br><br>
-                <label for="message">Message:</label><br>
-                <textarea id="message" name="message" placeholder="Let us know how we can help you!" required></textarea><br><br>
-                <input type="submit" value="Send Message">
-            </form>
-        </article>
-        <article>
-            <p>Or you can visit us in person at our location:</p>
-            <address>
-                <p>Fire Bolt Games</p>
-                <p>123 Gaming Street</p>
-                <p>St Helier</p>
-            </address>
-        </article>
-    </main>
-    <footer>
-        <p>&copy; 1991–2026 Fire Bolt Games</p>
-    </footer>
+  <a href="#main" class="skip">Skip to main content</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="index.html" aria-label="Fire Bolt Games Home"><img src="FireBolt.png" alt="Fire Bolt Games logo" /></a></li>
+      <li><a href="about.html" aria-label="About">About</a></li>
+      <li><a href="contact.html" aria-label="Contact" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Contact Us</h1>
+  </header>
+
+  <main id="main">
+    <section>
+      <h2>Send us a message</h2>
+      <!-- Using mailto for a pure-HTML example -->
+      <form action="mailto:info@fireboltgames.com" method="post" enctype="text/plain">
+          <legend>Contact Fire Bolt Games</legend>
+          <p>
+            <label for="name">Your name:</label><br>
+            <input type="text" id="name" name="name" required aria-required="true">
+          </p>
+          <p>
+            <label for="email">Your email:</label><br>
+            <input type="email" id="email" name="email" required aria-required="true">
+          </p>
+          <p>
+            <label for="subject">Subject:</label><br>
+            <input type="text" id="subject" name="subject" required aria-required="true">
+          </p>
+          <p>
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" rows="6" cols="40" required aria-required="true"></textarea>
+          </p>
+          <p>
+            <button type="submit">Send</button>
+            <button type="reset">Reset</button>
+          </p>
+      </form>
+    </section>
+
+    <section aria-labelledby="contact-address">
+      <h2 id="contact-address">Our address</h2>
+      <address>
+        Fire Bolt Games<br>
+        123 Gaming Street<br>
+        St Helier
+      </address>
+    </section>
+  </main>
+
+  <footer>
+      <p>&copy; 1991–<time datetime="2026">2026</time> Fire Bolt Games</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+  </footer>
 </body>
 </html>
